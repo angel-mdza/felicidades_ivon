@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🎉 FELIZ CUMPLE 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ffecd2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        .font-fredoka { font-family: 'Fredoka One', cursive; }
+        .font-pacifico { font-family: 'Pacifico', cursive; }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Balloons Animation */
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            opacity: 0.85;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+            cursor: pointer;
+            user-select: none;
+            animation: floatUp 12s linear infinite;
+        }
+        .balloon:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+        .balloon::after {
+            content: "♥";
+            position: absolute;
+            top: 26%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #dc2626;
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            line-height: 1;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+        }
+
+        .floating-monkey {
+            position: absolute;
+            bottom: -96px;
+            opacity: 0.72;
+            filter: drop-shadow(0 3px 4px rgba(80, 60, 50, 0.2));
+            user-select: none;
+            animation: floatUp 16s linear infinite;
+        }
+        .floating-monkey::after {
+            content: "♥";
+            position: absolute;
+            top: -0.1em;
+            right: -0.25em;
+            color: #dc2626;
+            font-size: 0.48em;
+            line-height: 1;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+            animation: heartBeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Candle Flame Animation */
+        .flame {
+            background-color: #ff9d00;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ff9d00, 0 0 30px #ff5500;
+            transform-origin: center bottom;
+            animation: flicker 0.6s ease-in-out infinite alternate;
+        }
+        .flame.extinguished {
+            display: none;
+        }
+        .smoke {
+            position: absolute;
+            width: 8px;
+            height: 25px;
+            background: rgba(200, 200, 200, 0.6);
+            border-radius: 50%;
+            animation: smokeRise 1.5s ease-out forwards;
+            display: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); box-shadow: 0 0 12px #ff9d00, 0 0 25px #ff5500; }
+            100% { transform: scale(1.15) rotate(2deg); box-shadow: 0 0 18px #ffb700, 0 0 35px #ff2200; }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-40px) scale(2.5); }
+        }
+
+        /* Cake Bounce & Glow */
+        .cake-container {
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+        }
+
+        .cake-stage {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            width: 100%;
+            max-width: 42rem;
+            height: 20rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .cake-garland {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .birthday-bouquet {
+            position: absolute;
+            z-index: 10;
+            left: 50%;
+            bottom: 0;
+            width: min(88%, 18rem);
+            transform: translateX(-50%);
+            filter: drop-shadow(0 10px 14px rgba(90, 60, 100, 0.18));
+            animation: bouquetReveal 0.7s ease-out both;
+        }
+
+        .birthday-bouquet svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @keyframes bouquetReveal {
+            from { opacity: 0; transform: translate(-50%, 14px) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        .cake-garland-cord {
+            position: absolute;
+            top: 0;
+            left: 2%;
+            width: 96%;
+            height: 1.75rem;
+            overflow: visible;
+        }
+
+        .cake-garland-cord path {
+            fill: none;
+            stroke: rgba(151, 129, 173, 0.75);
+            stroke-width: 1.2;
+        }
+
+        .cake-garland-pendant {
+            position: absolute;
+            z-index: 1;
+            transform: translateX(-50%);
+        }
+
+        .cake-garland-sway {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+            animation: cakeGarlandSway 4.5s ease-in-out infinite;
+        }
+
+        .cake-garland-string {
+            width: 1px;
+            background: linear-gradient(to bottom, rgba(151, 129, 173, 0.75), rgba(151, 129, 173, 0.45));
+        }
+
+        .cake-garland-flag {
+            display: grid;
+            place-items: center;
+            width: 1.7rem;
+            height: 2.45rem;
+            padding-bottom: 0.35rem;
+            background: linear-gradient(160deg, var(--flag-light), var(--flag-color));
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+            filter: drop-shadow(0 4px 5px rgba(80, 60, 110, 0.16));
+        }
+
+        .cake-garland-pendant-1 {
+            left: 5%;
+            top: 0.2rem;
+        }
+
+        .cake-garland-pendant-2 {
+            left: 28%;
+            top: 0.55rem;
+        }
+
+        .cake-garland-pendant-3 {
+            left: 50%;
+            top: 0.8rem;
+        }
+
+        .cake-garland-pendant-4 {
+            left: 72%;
+            top: 0.55rem;
+        }
+
+        .cake-garland-pendant-5 {
+            left: 95%;
+            top: 0.2rem;
+        }
+
+        .cake-garland-pendant-1 .cake-garland-string,
+        .cake-garland-pendant-5 .cake-garland-string {
+            height: 1.05rem;
+        }
+
+        .cake-garland-pendant-2 .cake-garland-string,
+        .cake-garland-pendant-4 .cake-garland-string {
+            height: 1.2rem;
+        }
+
+        .cake-garland-pendant-3 .cake-garland-string {
+            height: 1.35rem;
+        }
+
+        .cake-flag-star {
+            --flag-light: #ecfccb;
+            --flag-color: #bef264;
+        }
+
+        .cake-flag-cloud {
+            --flag-light: #e0f2fe;
+            --flag-color: #bae6fd;
+            color: #38bdf8;
+            font-size: 1.1rem;
+        }
+
+        .cake-flag-cat {
+            --flag-light: #fce7f3;
+            --flag-color: #fbcfe8;
+            font-size: 1.2rem;
+        }
+
+        .cake-flag-bunny {
+            --flag-light: #ede9fe;
+            --flag-color: #ddd6fe;
+            font-size: 1.2rem;
+        }
+
+        .cake-flag-dragon {
+            --flag-light: #ffedd5;
+            --flag-color: #fed7aa;
+        }
+
+        .cake-flag-flower {
+            --flag-light: #fce7f3;
+            --flag-color: #f9a8d4;
+            font-size: 1.15rem;
+        }
+
+        .cake-flag-dragon .dragon-ball {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .cake-wish-star {
+            width: 1.35rem;
+            height: 1.35rem;
+        }
+
+        @keyframes cakeGarlandSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        @media (max-width: 380px) {
+            .cake-garland-flag {
+                width: 1.35rem;
+                height: 2rem;
+            }
+
+            .cake-wish-star {
+                width: 1.05rem;
+                height: 1.05rem;
+            }
+
+            .cake-flag-cloud,
+            .cake-flag-cat,
+            .cake-flag-bunny,
+            .cake-flag-flower {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .cake-garland-flag {
+                width: 2.2rem;
+                height: 2.9rem;
+            }
+
+            .cake-wish-star {
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+
+            .cake-flag-cloud,
+            .cake-flag-cat,
+            .cake-flag-bunny,
+            .cake-flag-flower {
+                font-size: 1.5rem;
+            }
+
+            .cake-flag-dragon .dragon-ball {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+
+        .cake-sparkle {
+            position: relative;
+            animation: cakeSparkle 1.8s ease-in-out infinite;
+        }
+
+        .cake-sparkle::after {
+            content: "✦";
+            position: absolute;
+            top: -0.55rem;
+            right: -0.45rem;
+            color: white;
+            font-size: 0.65rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.95);
+            animation: sparkleTwinkle 1.8s ease-in-out infinite;
+        }
+
+        @keyframes cakeSparkle {
+            0%, 100% { transform: scale(0.85); opacity: 0.75; }
+            50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9)); }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.35; }
+            50% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+        }
+
+        /* Stitch-inspired tropical decorations */
+        .stitch-corner {
+            position: fixed;
+            z-index: 18;
+            width: 8.5rem;
+            height: 8.5rem;
+            pointer-events: none;
+            opacity: 0.92;
+            filter: drop-shadow(0 10px 12px rgba(37, 99, 235, 0.18));
+        }
+
+        .stitch-corner-left {
+            left: -2.6rem;
+            bottom: -2rem;
+            transform: rotate(12deg);
+        }
+
+        .stitch-corner-right {
+            right: -2.6rem;
+            top: 0.7rem;
+            transform: rotate(-14deg) scale(0.82);
+        }
+
+        .stitch-head {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 5.8rem;
+            height: 5.2rem;
+            transform: translateX(-50%);
+            border: 2px solid #1d4ed8;
+            border-radius: 48% 48% 42% 42%;
+            background: linear-gradient(145deg, #60a5fa 0%, #2563eb 62%, #1e40af 100%);
+            box-shadow: inset 8px 0 rgba(147, 197, 253, 0.45);
+        }
+
+        .stitch-ear {
+            position: absolute;
+            top: -2.15rem;
+            width: 2.5rem;
+            height: 4.1rem;
+            border: 2px solid #1d4ed8;
+            border-radius: 70% 70% 35% 35%;
+            background: linear-gradient(135deg, #93c5fd, #2563eb);
+        }
+
+        .stitch-ear::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0.7rem;
+            width: 1.25rem;
+            height: 2.35rem;
+            transform: translateX(-50%);
+            border-radius: inherit;
+            background: #60a5fa;
+        }
+
+        .stitch-ear-left {
+            left: -1.25rem;
+            transform: rotate(-28deg);
+        }
+
+        .stitch-ear-right {
+            right: -1.25rem;
+            transform: rotate(28deg);
+        }
+
+        .stitch-eye {
+            position: absolute;
+            top: 1.25rem;
+            width: 1.05rem;
+            height: 1.35rem;
+            border: 2px solid #172554;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 55%, #fff 0 12%, #1e293b 14% 70%, #0f172a 72%);
+        }
+
+        .stitch-eye-left { left: 1.15rem; }
+        .stitch-eye-right { right: 1.15rem; }
+
+        .stitch-muzzle {
+            position: absolute;
+            left: 50%;
+            bottom: 0.75rem;
+            width: 3.15rem;
+            height: 2.35rem;
+            transform: translateX(-50%);
+            border-radius: 48% 48% 55% 55%;
+            background: #dbeafe;
+        }
+
+        .stitch-nose {
+            position: absolute;
+            left: 50%;
+            top: 0.25rem;
+            width: 0.72rem;
+            height: 0.55rem;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 70% 70%;
+            background: #172554;
+        }
+
+        .stitch-mouth {
+            position: absolute;
+            left: 50%;
+            bottom: 0.25rem;
+            width: 1.15rem;
+            height: 0.75rem;
+            transform: translateX(-50%);
+            border-bottom: 3px solid #172554;
+            border-radius: 50%;
+        }
+
+        .tropical-flower {
+            display: inline-grid;
+            place-items: center;
+            width: 1.85rem;
+            height: 1.85rem;
+            margin: 0 0.15rem;
+            color: #fef3c7;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            border-radius: 50% 50% 48% 52%;
+            background: radial-gradient(circle, #facc15 0 18%, #fb7185 20% 48%, #f472b6 50% 100%);
+            box-shadow: 0 5px 12px rgba(219, 39, 119, 0.18);
+            animation: flowerFloat 3.2s ease-in-out infinite;
+        }
+
+        .tropical-flower:nth-child(2) { animation-delay: 0.4s; }
+        .tropical-flower:nth-child(3) { animation-delay: 0.8s; }
+
+        @keyframes flowerFloat {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-5px) rotate(7deg); }
+        }
+
+        .stitch-paw {
+            position: fixed;
+            z-index: 17;
+            width: 2.7rem;
+            height: 2.7rem;
+            opacity: 0.42;
+            pointer-events: none;
+            filter: drop-shadow(0 5px 7px rgba(30, 64, 175, 0.12));
+            animation: pawFloat 9s ease-in-out infinite;
+        }
+
+        .stitch-paw::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0.15rem;
+            width: 1.45rem;
+            height: 1.25rem;
+            transform: translateX(-50%);
+            border-radius: 48% 48% 55% 55%;
+            background: #60a5fa;
+        }
+
+        .stitch-paw i,
+        .stitch-paw i::before,
+        .stitch-paw i::after {
+            position: absolute;
+            content: "";
+            width: 0.58rem;
+            height: 0.72rem;
+            border-radius: 50%;
+            background: #60a5fa;
+        }
+
+        .stitch-paw i { left: 0.24rem; top: 0.45rem; transform: rotate(-28deg); }
+        .stitch-paw i::before { left: 0.72rem; top: -0.48rem; }
+        .stitch-paw i::after { left: 1.42rem; top: -0.28rem; transform: rotate(28deg); }
+
+        @keyframes pawFloat {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-12px) rotate(8deg); }
+        }
+
+        @media (max-width: 640px) {
+            .stitch-corner {
+                width: 6.5rem;
+                height: 6.5rem;
+            }
+
+            .stitch-corner-left {
+                left: -2.2rem;
+                bottom: -1.7rem;
+                transform: scale(0.78) rotate(12deg);
+            }
+
+            .stitch-corner-right {
+                right: -2.25rem;
+                top: 0.25rem;
+                transform: scale(0.62) rotate(-14deg);
+            }
+
+            .stitch-paw {
+                opacity: 0.28;
+            }
+        }
+
+        .dragon-ball {
+            display: grid;
+            place-items: center;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 1px solid rgba(194, 65, 12, 0.55);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff1a8, #fb923c 70%);
+            color: #dc2626;
+            font-size: 0.65rem;
+            box-shadow: 0 0 8px rgba(251, 146, 60, 0.55);
+        }
+
+        /* Gift Box Shake */
+        .gift-box {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .gift-box.shake {
+            animation: shake 0.5s ease-in-out 2;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-8deg); }
+            40% { transform: rotate(8deg); }
+            60% { transform: rotate(-4deg); }
+            80% { transform: rotate(4deg); }
+        }
+
+        /* Sparkle Text Effect */
+        .sparkle-text {
+            background: linear-gradient(90deg, #ff007f, #7928ca, #00dfd8, #ff007f);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cake-sparkle,
+            .cake-sparkle::after,
+            .cake-garland-sway,
+            .birthday-bouquet {
+                animation: none;
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b81;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 relative pb-16">
+
+    <!-- Floating Balloons Layer -->
+    <div id="balloons-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Stitch-inspired corner decorations -->
+    <div class="stitch-corner stitch-corner-left" aria-hidden="true">
+        <div class="stitch-head">
+            <span class="stitch-ear stitch-ear-left"></span>
+            <span class="stitch-ear stitch-ear-right"></span>
+            <span class="stitch-eye stitch-eye-left"></span>
+            <span class="stitch-eye stitch-eye-right"></span>
+            <span class="stitch-muzzle">
+                <span class="stitch-nose"></span>
+                <span class="stitch-mouth"></span>
+            </span>
+        </div>
+    </div>
+
+    <div class="stitch-corner stitch-corner-right" aria-hidden="true">
+        <div class="stitch-head">
+            <span class="stitch-ear stitch-ear-left"></span>
+            <span class="stitch-ear stitch-ear-right"></span>
+            <span class="stitch-eye stitch-eye-left"></span>
+            <span class="stitch-eye stitch-eye-right"></span>
+            <span class="stitch-muzzle">
+                <span class="stitch-nose"></span>
+                <span class="stitch-mouth"></span>
+            </span>
+        </div>
+    </div>
+
+    <span class="stitch-paw" style="left: 9%; top: 28%;" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="right: 8%; top: 52%; transform: rotate(18deg);" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="left: 12%; bottom: 18%; transform: rotate(-24deg);" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="right: 23%; top: 17%; animation-delay: 1.2s;" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="left: 28%; top: 62%; animation-delay: 2.4s;" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="right: 17%; bottom: 23%; animation-delay: 3.6s;" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="left: 5%; top: 76%; animation-delay: 4.8s;" aria-hidden="true"><i></i></span>
+    <span class="stitch-paw" style="right: 34%; top: 86%; animation-delay: 6s;" aria-hidden="true"><i></i></span>
+
+    <!-- Fireworks Canvas Layer -->
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+    <!-- Main Outer Wrapper -->
+    <div class="relative z-20 max-w-5xl mx-auto px-4 py-8 flex flex-col items-center">
+
+        <!-- Header & Greeting Banner -->
+        <header class="text-center w-full mb-8">
+            <div class="inline-block bg-white/60 backdrop-blur-md px-6 py-2 rounded-full shadow-sm mb-4 border border-white">
+                <span class="text-xs sm:text-sm font-bold text-pink-600 tracking-wider uppercase">
+                    ✨ ¡Día Especial de Celebración! ✨
+                </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-fredoka sparkle-text leading-tight mb-2 drop-shadow-sm">
+                ¡Feliz Cumpleaños!
+            </h1>
+
+            <!-- Customizable Name Tag (Edit name directly here in source code) -->
+            <div class="flex items-center justify-center gap-2 mt-2">
+                <h2 id="birthday-name" class="text-3xl sm:text-5xl font-pacifico text-purple-700 font-bold transition-all">
+                    💕💕¡IVONCITA! 💕💕
+                </h2>
+            </div>
+            <p class="mt-3 text-base sm:text-lg text-gray-700 font-semibold max-w-xl mx-auto">
+                ¡Que tu día esté lleno de sonrisas, sorpresas, momentos mágicos y mucha felicidad! 🌟
+            </p>
+            <div class="mt-3 flex items-center justify-center" aria-label="Flores tropicales">
+                <span class="tropical-flower" aria-hidden="true">✿</span>
+                <span class="tropical-flower" aria-hidden="true">❀</span>
+                <span class="tropical-flower" aria-hidden="true">✿</span>
+            </div>
+        </header>
+
+      
+        
+
+        <!-- Centerpiece Interactive Birthday Cake -->
+        <section class="w-full glass-card rounded-3xl p-6 sm:p-10 mb-12 text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-pink-300 rounded-full filter blur-3xl opacity-40"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-purple-300 rounded-full filter blur-3xl opacity-40"></div>
+
+            <h3 id="candle-instruction" class="text-base sm:text-lg font-bold text-purple-700 mb-8">
+                Presiona las velas y pide un deseo.
+            </h3>
+
+            <!-- 2D SVG Interactive Cake -->
+            <div class="cake-stage">
+                <div class="cake-garland" aria-hidden="true">
+                    <svg class="cake-garland-cord" viewBox="0 0 100 30" preserveAspectRatio="none">
+                        <path d="M1 3 Q50 31 99 3"/>
+                    </svg>
+
+                    <span class="cake-garland-pendant cake-garland-pendant-1">
+                        <span class="cake-garland-sway">
+                            <span class="cake-garland-string"></span>
+                            <span class="cake-garland-flag cake-flag-flower">🌺</span>
+                        </span>
+                    </span>
+
+                    <span class="cake-garland-pendant cake-garland-pendant-2">
+                        <span class="cake-garland-sway" style="animation-delay: 0.35s">
+                            <span class="cake-garland-string"></span>
+                            <span class="cake-garland-flag cake-flag-cat">👽</span>
+                        </span>
+                    </span>
+
+                    <span class="cake-garland-pendant cake-garland-pendant-3">
+                        <span class="cake-garland-sway" style="animation-delay: 0.7s">
+                            <span class="cake-garland-string"></span>
+                            <span class="cake-garland-flag cake-flag-cloud">☁</span>
+                        </span>
+                    </span>
+
+                    <span class="cake-garland-pendant cake-garland-pendant-4">
+                        <span class="cake-garland-sway" style="animation-delay: 1.05s">
+                            <span class="cake-garland-string"></span>
+                            <span class="cake-garland-flag cake-flag-bunny">🌺</span>
+                        </span>
+                    </span>
+
+                    <span class="cake-garland-pendant cake-garland-pendant-5">
+                        <span class="cake-garland-sway" style="animation-delay: 1.4s">
+                            <span class="cake-garland-string"></span>
+                            <span class="cake-garland-flag cake-flag-flower">🌸</span>
+                        </span>
+                    </span>
+                </div>
+
+                <div id="cake-container" class="relative z-10 w-64 sm:w-80 h-64 mx-auto flex flex-col items-center justify-end cake-container">
+                
+                <!-- Candles Container -->
+                <div class="flex justify-center gap-4 sm:gap-6 z-20 mb-[-8px]">
+                    <!-- Candle 1 -->
+                    <div onclick="blowAllCandles()" class="cursor-pointer flex flex-col items-center group">
+                        <div id="flame-1" class="flame w-4 h-6 mb-1"></div>
+                        <div id="smoke-1" class="smoke"></div>
+                        <div class="w-3.5 h-12 bg-gradient-to-r from-yellow-300 via-pink-300 to-yellow-300 rounded-t-sm shadow-inner border border-yellow-400"></div>
+                    </div>
+                    <!-- Candle 2 -->
+                    <div onclick="blowAllCandles()" class="cursor-pointer flex flex-col items-center group">
+                        <div id="flame-2" class="flame w-4 h-6 mb-1"></div>
+                        <div id="smoke-2" class="smoke"></div>
+                        <div class="w-3.5 h-14 bg-gradient-to-r from-blue-300 via-indigo-300 to-blue-300 rounded-t-sm shadow-inner border border-blue-400"></div>
+                    </div>
+                    <!-- Candle 3 -->
+                    <div onclick="blowAllCandles()" class="cursor-pointer flex flex-col items-center group">
+                        <div id="flame-3" class="flame w-4 h-6 mb-1"></div>
+                        <div id="smoke-3" class="smoke"></div>
+                        <div class="w-3.5 h-12 bg-gradient-to-r from-green-300 via-emerald-300 to-green-300 rounded-t-sm shadow-inner border border-green-400"></div>
+                    </div>
+                    <!-- Candle 4 -->
+                    <div onclick="blowAllCandles()" class="cursor-pointer flex flex-col items-center group">
+                        <div id="flame-4" class="flame w-4 h-6 mb-1"></div>
+                        <div id="smoke-4" class="smoke"></div>
+                        <div class="w-3.5 h-14 bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 rounded-t-sm shadow-inner border border-purple-400"></div>
+                    </div>
+                </div>
+
+                <!-- Cake Tier 1 (Top) -->
+                <div class="w-44 sm:w-56 h-16 bg-gradient-to-r from-pink-400 to-rose-400 rounded-t-2xl relative shadow-md border-b-4 border-pink-500 z-10 flex items-center justify-around px-4">
+                    <!-- Frosting Drops -->
+                    <div class="absolute -bottom-2 inset-x-0 flex justify-around">
+                        <div class="w-5 h-5 bg-white rounded-full"></div>
+                        <div class="w-6 h-6 bg-white rounded-full -mt-1"></div>
+                        <div class="w-5 h-5 bg-white rounded-full"></div>
+                        <div class="w-6 h-6 bg-white rounded-full -mt-1"></div>
+                        <div class="w-5 h-5 bg-white rounded-full"></div>
+                    </div>
+                    <!-- Sprinkles -->
+                    <span class="cake-sparkle w-2 h-2 bg-yellow-300 rounded-full" style="animation-delay: 0s"></span>
+                    <span class="cake-sparkle w-2 h-2 bg-blue-300 rounded-full" style="animation-delay: 0.25s"></span>
+                    <span class="cake-sparkle w-2 h-2 bg-white rounded-full" style="animation-delay: 0.5s"></span>
+                    <span class="cake-sparkle w-2 h-2 bg-purple-300 rounded-full" style="animation-delay: 0.75s"></span>
+                </div>
+
+                <!-- Cake Tier 2 (Bottom) -->
+                <div class="w-56 sm:w-72 h-20 bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 rounded-t-2xl relative shadow-lg border-b-4 border-purple-500 flex items-center justify-around px-6">
+                    <div class="cake-sparkle w-3 h-3 bg-yellow-300 rounded-full" style="animation-delay: 0.15s"></div>
+                    <div class="cake-sparkle w-3 h-3 bg-white rounded-full" style="animation-delay: 0.4s"></div>
+                    <div class="cake-sparkle w-3 h-3 bg-cyan-300 rounded-full" style="animation-delay: 0.65s"></div>
+                    <div class="cake-sparkle w-3 h-3 bg-yellow-300 rounded-full" style="animation-delay: 0.9s"></div>
+                </div>
+
+                <!-- Cake Plate -->
+                <div class="w-64 sm:w-80 h-5 bg-gradient-to-r from-gray-200 via-white to-gray-300 rounded-full shadow-2xl border border-gray-300"></div>
+                </div>
+
+                <div id="birthday-bouquet" class="birthday-bouquet hidden" aria-hidden="true">
+                    <svg viewBox="0 0 280 250" role="img" aria-labelledby="bouquet-title">
+                        <title id="bouquet-title">Arreglo de flores de cumpleaños</title>
+                        <defs>
+                            <linearGradient id="bouquet-wrap" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#fff7ed"/>
+                                <stop offset="0.55" stop-color="#fce7f3"/>
+                                <stop offset="1" stop-color="#e9d5ff"/>
+                            </linearGradient>
+                            <linearGradient id="bouquet-stem" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#86c98a"/>
+                                <stop offset="1" stop-color="#3d8b63"/>
+                            </linearGradient>
+                            <radialGradient id="petal-pink">
+                                <stop offset="0" stop-color="#fff1f2"/>
+                                <stop offset="1" stop-color="#fb7185"/>
+                            </radialGradient>
+                            <radialGradient id="petal-lilac">
+                                <stop offset="0" stop-color="#faf5ff"/>
+                                <stop offset="1" stop-color="#c084fc"/>
+                            </radialGradient>
+                            <radialGradient id="petal-yellow">
+                                <stop offset="0" stop-color="#fef9c3"/>
+                                <stop offset="1" stop-color="#fbbf24"/>
+                            </radialGradient>
+                            <radialGradient id="petal-blue">
+                                <stop offset="0" stop-color="#eff6ff"/>
+                                <stop offset="1" stop-color="#60a5fa"/>
+                            </radialGradient>
+                            <radialGradient id="flower-center">
+                                <stop offset="0" stop-color="#fff7ad"/>
+                                <stop offset="1" stop-color="#f59e0b"/>
+                            </radialGradient>
+                        </defs>
+
+                        <g fill="none" stroke="url(#bouquet-stem)" stroke-width="5" stroke-linecap="round">
+                            <path d="M91 214C105 173 87 126 68 82"/>
+                            <path d="M113 220C118 169 105 102 108 57"/>
+                            <path d="M140 226C139 166 143 110 147 67"/>
+                            <path d="M165 220C157 169 184 119 197 82"/>
+                            <path d="M188 213C174 172 158 132 132 105"/>
+                        </g>
+
+                        <g stroke="#4d9a69" stroke-width="1.5" stroke-linejoin="round">
+                            <path d="M99 171C71 167 58 148 59 132C82 132 101 145 106 164Z" fill="#9bd6a1"/>
+                            <path d="M111 183C83 183 66 168 64 151C87 147 107 158 117 176Z" fill="#b5dfa9"/>
+                            <path d="M166 169C193 163 205 144 202 128C180 130 163 143 159 162Z" fill="#9bd6a1"/>
+                            <path d="M158 190C185 186 200 169 201 152C178 150 160 162 152 181Z" fill="#b5dfa9"/>
+                            <path d="M137 176C116 158 116 139 124 126C143 139 149 155 145 174Z" fill="#86c98a"/>
+                        </g>
+
+                        <g transform="translate(68 78)" fill="url(#petal-pink)">
+                            <ellipse cy="-13" rx="7.5" ry="12"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(60)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(120)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(180)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(240)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(300)"/>
+                            <circle r="8" fill="url(#flower-center)"/>
+                        </g>
+                        <g transform="translate(108 54)" fill="url(#petal-lilac)">
+                            <ellipse cy="-12" rx="7" ry="11"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(60)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(120)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(180)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(240)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(300)"/>
+                            <circle r="7" fill="url(#flower-center)"/>
+                        </g>
+                        <g transform="translate(148 66)" fill="url(#petal-yellow)">
+                            <ellipse cy="-13" rx="7.5" ry="12"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(60)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(120)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(180)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(240)"/>
+                            <ellipse cy="-13" rx="7.5" ry="12" transform="rotate(300)"/>
+                            <circle r="8" fill="url(#flower-center)"/>
+                        </g>
+                        <g transform="translate(197 82)" fill="url(#petal-blue)">
+                            <ellipse cy="-12" rx="7" ry="11"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(60)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(120)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(180)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(240)"/>
+                            <ellipse cy="-12" rx="7" ry="11" transform="rotate(300)"/>
+                            <circle r="7" fill="url(#flower-center)"/>
+                        </g>
+                        <g transform="translate(132 103)" fill="url(#petal-pink)">
+                            <ellipse cy="-11" rx="6.5" ry="10"/>
+                            <ellipse cy="-11" rx="6.5" ry="10" transform="rotate(60)"/>
+                            <ellipse cy="-11" rx="6.5" ry="10" transform="rotate(120)"/>
+                            <ellipse cy="-11" rx="6.5" ry="10" transform="rotate(180)"/>
+                            <ellipse cy="-11" rx="6.5" ry="10" transform="rotate(240)"/>
+                            <ellipse cy="-11" rx="6.5" ry="10" transform="rotate(300)"/>
+                            <circle r="6.5" fill="url(#flower-center)"/>
+                        </g>
+
+                        <path d="M55 137Q140 157 225 137L191 221Q140 245 89 221Z" fill="url(#bouquet-wrap)" stroke="#e9a8c9" stroke-width="2"/>
+                        <path d="M76 145Q140 163 204 145" fill="none" stroke="#fff" stroke-width="3" opacity="0.75"/>
+                        <path d="M91 151 110 225M119 157 131 235M166 157 151 235M192 151 171 225" fill="none" stroke="#d8a6c5" stroke-width="2" opacity="0.55"/>
+                        <path d="M78 188Q140 211 202 188L197 202Q140 224 83 202Z" fill="#f4a8c7"/>
+                        <path d="M140 196C122 179 104 185 116 199C124 207 135 201 140 197C146 203 158 207 166 198C177 184 156 180 140 196Z" fill="#ec6eaa" stroke="#d94b91" stroke-width="1.5"/>
+                        <circle cx="140" cy="198" r="5" fill="#ffd1e7"/>
+                        <path d="M136 202 123 223 142 216ZM145 202 158 223 139 216Z" fill="#ef86b8" stroke="#d94b91" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M39 119 42 126 49 129 42 132 39 139 36 132 29 129 36 126Z" fill="#fbbf24"/>
+                        <path d="M238 112 240 117 245 119 240 121 238 126 236 121 231 119 236 117Z" fill="#a3e635"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Blow Candles Action Button -->
+            <div class="flex justify-center">
+                <!-- Blow All Candles Button
+                <button onclick="blowAllCandles()" class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold px-6 py-3 rounded-full shadow-md transition transform hover:scale-105">
+                    💨 Soplar Todas las Velas
+                </button>
+            -->
+            </div>
+            
+            <p id="wish-message" class="hidden mt-6 text-xl font-bold text-pink-600 animate-bounce">
+                ✨ ¡Tu deseo se hará realidad!<br>¡Felicidades! 🎉✨
+            </p>
+        </section>
+
+        <!-- Interactive Gift Boxes Grid -->
+        <section class="w-full mb-12">
+            <h3 class="text-2xl sm:text-3xl font-fredoka text-center text-purple-900 mb-6">
+                🎁 ¡Abre tus Regalos Sorpresa! 🎁
+            </h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Gift Box 1 -->
+                <div onclick="openGift(1)" class="glass-card relative rounded-2xl p-6 text-center cursor-pointer gift-box hover:shadow-2xl transition border-2 border-pink-200">
+                    <span class="absolute top-3 right-3 z-10 rounded-full bg-white/80 px-2 py-1 text-2xl shadow-sm" aria-hidden="true">🐱</span>
+                    <div id="gift-icon-1" class="text-6xl mb-3 text-pink-500">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h4 id="gift-title-1" class="font-bold text-lg text-purple-800">Caja Sorpresa #1</h4>
+                    <p id="gift-text-1" class="text-sm text-gray-600 mt-2">¡Haz clic para desenvolver!</p>
+                </div>
+
+                <!-- Gift Box 2 -->
+                <div onclick="openGift(2)" class="glass-card relative rounded-2xl p-6 text-center cursor-pointer gift-box hover:shadow-2xl transition border-2 border-purple-200">
+                    <span class="absolute top-3 right-3 z-10 rounded-full bg-white/80 px-2 py-1 text-2xl shadow-sm" aria-hidden="true">😺</span>
+                    <div id="gift-icon-2" class="text-6xl mb-3 text-purple-500">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h4 id="gift-title-2" class="font-bold text-lg text-purple-800">Caja Sorpresa #2</h4>
+                    <p id="gift-text-2" class="text-sm text-gray-600 mt-2">¡Haz clic para desenvolver!</p>
+                </div>
+
+                <!-- Gift Box 3 -->
+                <div onclick="openGift(3)" class="glass-card relative rounded-2xl p-6 text-center cursor-pointer gift-box hover:shadow-2xl transition border-2 border-blue-200">
+                    <span class="absolute top-3 right-3 z-10 rounded-full bg-white/80 px-2 py-1 text-2xl shadow-sm" aria-hidden="true">😸</span>
+                    <div id="gift-icon-3" class="text-6xl mb-3 text-cyan-500">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h4 id="gift-title-3" class="font-bold text-lg text-purple-800">Caja Sorpresa #3</h4>
+                    <p id="gift-text-3" class="text-sm text-gray-600 mt-2">¡Haz clic para desenvolver!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivational Compliment Card Generator -->
+        <section class="w-full glass-card rounded-3xl p-6 sm:p-8 text-center mb-8">
+            <h3 class="text-2xl font-fredoka text-purple-900 mb-2">
+                ✨ Frases Emotivas ✨
+            </h3>
+            <p class="text-sm text-gray-600 mb-6">Presiona el botón para recibir un recordatorio de lo genial que eres.</p>
+            
+            <div class="bg-white/90 p-6 rounded-2xl border border-pink-100 shadow-inner max-w-xl mx-auto mb-6">
+                <p id="compliment-text" class="text-lg font-bold text-purple-700 italic">
+                    "¡Nunca dejes de sonreír ni de contagiar tu linda energía a todos!"
+                </p>
+            </div>
+
+            <button onclick="generateCompliment()" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-extrabold px-8 py-3 rounded-full shadow-lg transition transform hover:scale-105 hover:rotate-1">
+                🎲 Nuenva Frase
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-gray-600 text-xs sm:text-sm font-medium">
+            <p>Creado con cariño para hacer inolvidable tu día especial. ¡Disfruta la fiesta!</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let candleStates = [true, true, true, true]; // true = lit
+        let isFirstMusicClick = true;
+
+        // Lista de Canciones para Spotify
+        const spotifySongs = [
+            {
+                title: "Las mañanitas - Topo Gigio",
+                url: "https://open.spotify.com/search/Las%20Ma%C3%B1anitas%20Topo%20Gigio"
+            },
+            {
+                title: "Valen más - Morat",
+                url: "https://open.spotify.com/search/Valen%20M%C3%A1s%20Morat"
+            },
+            {
+                title: "You Rock My World - Michael Jackson",
+                url: "https://open.spotify.com/search/You%20Rock%20My%20World%20Michael%20Jackson"
+            },
+            {
+                title: "Smile - Boogie FM",
+                url: "https://open.spotify.com/search/Smile%20Boogie%20FM"
+            },
+            {
+                title: "Celebra la vida - Axel",
+                url: "https://open.spotify.com/search/Celebra%20la%20Vida%20Axel"
+            },
+            {
+                title: "Siguiendo la luna - Los Fabulosos Cadillacs",
+                url: "https://open.spotify.com/search/Siguiendo%20la%20Luna%20Los%20Fabulosos%20Cadillacs"
+            }
+        ];
+
+        function playSpotifySong() {
+            let selectedSong;
+
+            if (isFirstMusicClick) {
+                // Primer clic al ingresar o recargar: Canción #1 (Las mañanitas - Topo Gigio)
+                selectedSong = spotifySongs[0];
+                isFirstMusicClick = false;
+            } else {
+                // Clics posteriores: Selección aleatoria de las 5 canciones restantes (índices 1 a 5)
+                const randomIndex = Math.floor(Math.random() * 5) + 1;
+                selectedSong = spotifySongs[randomIndex];
+            }
+
+            // Animación de confeti de celebración
+            launchConfettiBurst();
+
+            // Redirección a Spotify en una nueva pestaña
+            window.open(selectedSong.url, '_blank');
+        }
+
+        const balloonColors = ['#ff7675', '#74b9ff', '#55efc4', '#ffeaa7', '#a29bfe', '#fd79a8', '#fdcb6e'];
+        const monkeyCharacters = ['🐵', '🐒', '🙈', '🙉', '🙊', '🐵'];
+
+        function createBalloon() {
+            const container = document.getElementById('balloons-container');
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+
+            const size = Math.floor(Math.random() * 30) + 50; // 50px to 80px
+            const left = Math.floor(Math.random() * 90) + 5; // 5% to 95%
+            const duration = Math.floor(Math.random() * 6) + 8; // 8s to 14s
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+
+            balloon.style.left = left + '%';
+            balloon.style.animationDuration = duration + 's';
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.25) + 'px';
+            balloon.style.borderRadius = '50% 50% 50% 50% / 40% 40% 60% 60%';
+            balloon.style.backgroundColor = color;
+            balloon.style.boxShadow = 'inset -8px -8px 0 rgba(0,0,0,0.1)';
+
+            // Balloon Knot
+            const knot = document.createElement('div');
+            knot.style.position = 'absolute';
+            knot.style.bottom = '-6px';
+            knot.style.left = '50%';
+            knot.style.transform = 'translateX(-50%)';
+            knot.style.borderLeft = '4px solid transparent';
+            knot.style.borderRight = '4px solid transparent';
+            knot.style.borderBottom = `8px solid ${color}`;
+
+            balloon.appendChild(knot);
+
+            // Pop Balloon on click
+            balloon.onclick = function(e) {
+                e.stopPropagation();
+                playTone(400, 100);
+                confetti({
+                    particleCount: 20,
+                    spread: 60,
+                    origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+                });
+                balloon.remove();
+            };
+
+            container.appendChild(balloon);
+
+            setTimeout(() => {
+                if (balloon.parentNode) {
+                    balloon.remove();
+                }
+            }, duration * 1000);
+        }
+
+        function createFloatingMonkey() {
+            const container = document.getElementById('balloons-container');
+            if (container.querySelectorAll('.floating-monkey').length >= 5) return;
+
+            const monkey = document.createElement('span');
+            const duration = Math.floor(Math.random() * 7) + 12;
+
+            monkey.className = 'floating-monkey';
+            monkey.textContent = monkeyCharacters[Math.floor(Math.random() * monkeyCharacters.length)];
+            monkey.style.left = (Math.floor(Math.random() * 86) + 7) + '%';
+            monkey.style.fontSize = (Math.floor(Math.random() * 10) + 36) + 'px';
+            monkey.style.animationDuration = duration + 's';
+
+            container.appendChild(monkey);
+            setTimeout(() => monkey.remove(), duration * 1000);
+        }
+
+        function extinguishCandle(id) {
+            const flame = document.getElementById(`flame-${id}`);
+            const smoke = document.getElementById(`smoke-${id}`);
+
+            if (flame && !flame.classList.contains('extinguished')) {
+                flame.classList.add('extinguished');
+                candleStates[id - 1] = false;
+
+                // Play smoke animation
+                if (smoke) {
+                    smoke.style.display = 'block';
+                    setTimeout(() => { smoke.style.display = 'none'; }, 1500);
+                }
+
+                // Check if all extinguished
+                if (candleStates.every(state => state === false)) {
+                    triggerWishCelebration();
+                }
+            }
+        }
+
+        function blowAllCandles() {
+            for (let i = 1; i <= 4; i++) {
+                extinguishCandle(i);
+            }
+        }
+
+        function triggerWishCelebration() {
+            const msg = document.getElementById('wish-message');
+            msg.classList.remove('hidden');
+            document.getElementById('candle-instruction').classList.add('hidden');
+            document.getElementById('cake-container').classList.add('hidden');
+            document.getElementById('birthday-bouquet').classList.remove('hidden');
+            launchConfettiBurst();
+        }
+
+        function launchConfettiBurst() {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 80,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+            }, 300);
+        }
+
+        const giftRewards = [
+            { icon: 'fa-heart', color: 'text-rose-500', title: '¡Amor Infinito!', text: 'Te deseo mucha salud, risas y momentos inolvidables con quienes más amas.' },
+            { icon: 'fa-user-group', color: 'text-purple-500', title: '¡Amistad Incondicional!', text: 'Recuerda que jamás estás sola: siempre podrás contar con el apoyo sincero, el cariño y la compañía de tus verdaderos amigos.' },
+            { icon: 'fa-trophy', color: 'text-amber-500', title: '¡Éxito Total!', text: 'Todo lo que te propongas en esta nueva vuelta al sol lo vas a conquistar.' }
+        ];
+
+        function openGift(index) {
+            const icon = document.getElementById(`gift-icon-${index}`);
+            const title = document.getElementById(`gift-title-${index}`);
+            const text = document.getElementById(`gift-text-${index}`);
+            const giftBox = icon.closest('.gift-box');
+
+            const reward = giftRewards[index - 1];
+
+            giftBox.classList.remove('shake');
+            void giftBox.offsetWidth;
+            giftBox.classList.add('shake');
+
+            icon.innerHTML = `<i class="fa-solid ${reward.icon} ${reward.color} animate-bounce"></i>`;
+            title.textContent = reward.title;
+            text.textContent = reward.text;
+
+            launchConfettiBurst();
+            playTone(800, 200);
+        }
+
+        const compliments = [
+            "\"¡El mundo es un lugar mucho más brillante y feliz porque tú estás en él!\"",
+            "\"¡Que esta nueva vuelta al sol te traiga sorpresas increíbles y metas cumplidas!\"",
+            "\"¡Que nunca te falten motivos para brillar ni siete deseos por cumplir!\"",
+            "\"¡Hoy el universo celebra tu existencia con alegría y emoción!\"",
+            "\"¡Tienes un corazón de oro y mereces lo mejor de la vida hoy y siempre!\""
+        ];
+
+        function generateCompliment() {
+            const display = document.getElementById('compliment-text');
+            const random = compliments[Math.floor(Math.random() * compliments.length)];
+            display.textContent = random;
+            playTone(523, 150);
+        }
+
+        window.onload = function() {
+            // Initial balloons spawning
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createBalloon, i * 400);
+            }
+            setInterval(createBalloon, 2500);
+
+            for (let i = 0; i < 3; i++) {
+                setTimeout(createFloatingMonkey, i * 1200);
+            }
+            setInterval(createFloatingMonkey, 4500);
+
+            // Initial splash confetti
+            setTimeout(() => {
+                launchConfettiBurst();
+            }, 800);
+        };
+    </script>
+</body>
+</html>
